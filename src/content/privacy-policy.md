@@ -31,6 +31,8 @@ Android 및 iOS 버전은 Google AdMob을 통해 맞춤형 또는 비맞춤형 �
 
 유럽경제지역(EEA), 영국 및 스위스 등 동의가 필요한 지역의 이용자에게는 앱 실행 시 Google의 동의 관리 도구(User Messaging Platform)로 동의 여부를 묻고, 이용자의 선택에 따라 맞춤형 광고, 비맞춤형 광고 또는 제한된 광고를 제공합니다. 해당 이용자는 앱의 설정 > 개인정보 옵션에서 언제든지 선택을 변경할 수 있습니다.
 
+iOS 버전은 실행 시 Apple의 앱 추적 투명성(ATT) 권한을 요청하며, 이용자가 허용한 경우에만 광고 식별자(IDFA)를 맞춤형 광고와 광고 성과 측정에 사용합니다. 허용 여부는 iOS의 설정 > 개인정보 보호 및 보안 > 추적에서 언제든지 바꿀 수 있습니다.
+
 광고 종류와 관계없이 다음 목적에는 광고 ID, 앱 식별자 또는 이와 유사한 기술을 사용할 수 있습니다.
 
 - 동일 광고의 과도한 노출 방지
@@ -144,6 +146,8 @@ The Android and iOS apps show personalized or non-personalized ads through Googl
 
 Users in regions where consent is required, such as the European Economic Area (EEA), the United Kingdom, and Switzerland, are asked for consent through Google’s consent management tool (User Messaging Platform) when the app starts. Depending on their choices, they receive personalized, non-personalized, or limited ads, and they can change their choices at any time in Settings > Privacy options.
 
+The iOS app asks for Apple's App Tracking Transparency (ATT) permission at launch and uses the advertising identifier (IDFA) for personalized ads and ad measurement only if the user allows it. Users can change this at any time in iOS Settings > Privacy & Security > Tracking.
+
 Regardless of ad type, identifiers may be used for frequency capping, aggregate measurement, fraud prevention, and security.
 
 The Operator disables AdMob Publisher first-party ID, Android Analytics advertising-ID collection, and advertising-personalization signals for Analytics on Android and iOS. Health data, school or classroom data, and the content of goals or notes are never used for ad targeting.
@@ -231,6 +235,8 @@ Changes will be announced in the app or on the published policy page before they
 Android版およびiOS版はGoogle AdMobを通じてパーソナライズ広告または非パーソナライズ広告を表示します。パーソナライズ広告は広告識別子などに関連付けられた興味・関心を利用する場合があり、非パーソナライズ広告は過去のアプリ・ウェブ行動ではなく、現在の文脈やおおよその地域に基づいて選択されます。
 
 欧州経済領域（EEA）、英国、スイスなど同意が必要な地域の利用者には、アプリ起動時にGoogleの同意管理ツール（User Messaging Platform）で同意を確認し、選択に応じてパーソナライズ広告、非パーソナライズ広告または制限付き広告を表示します。選択はアプリの設定 > プライバシー設定からいつでも変更できます。
+
+iOS版は起動時にAppleのApp Tracking Transparency（ATT）の許可を求め、利用者が許可した場合にのみ広告識別子（IDFA）をパーソナライズ広告と広告効果の測定に使用します。許可はiOSの設定 > プライバシーとセキュリティ > トラッキングからいつでも変更できます。
 
 広告の種類にかかわらず、表示回数制限、集計測定、詐欺防止およびセキュリティのために識別子が使用される場合があります。
 
