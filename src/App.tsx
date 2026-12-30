@@ -1,3 +1,4 @@
+import { ArrowUpRightIcon, CheckIcon } from '@phosphor-icons/react'
 import PrivacyPolicy from './PrivacyPolicy'
 import { getPrivacyLocale } from './privacyRoutes'
 
@@ -6,32 +7,77 @@ const APP_STORE_URL =
   'https://apps.apple.com/kr/app/%EB%B0%98%EB%8B%A4%EB%9D%BC%ED%8A%B8-%EB%B6%80%EB%8B%B4-%EC%97%86%EB%8A%94-%EB%A7%8C%EB%8B%A4%EB%9D%BC%ED%8A%B8-%EA%B3%84%ED%9A%8D%ED%91%9C/id6743101965'
 const CONTACT_EMAIL = 'mraz3068@gmail.com'
 
+// 앱의 5×5 배치와 같다. 가운데가 핵심 목표, 6·8·16·18번 칸이 세부 목표다.
 const gridCells = [
-  '아침 루틴',
-  '책 10쪽',
-  '주 3회 운동',
+  '건강검진 받기',
+  '운동 3회',
   '물 2L',
-  '일찍 자기',
+  '새 취미 시작',
+  '혼자 여행',
+  '12시 전 취침',
   '건강',
-  '자격증',
-  '저축',
-  '취미',
-  '기록',
   '스트레칭',
-  '영어 공부',
-  '올해의 목표',
-  '월 20만원',
-  '사진 정리',
-  '산책하기',
-  '강의 듣기',
-  '투자 공부',
-  '악기 연습',
-  '감사 일기',
-  '야식 줄이기',
-  '복습하기',
-  '가계부 쓰기',
-  '주 1회',
+  '도전',
+  '한 달에 책 1권',
+  '가족 전화',
+  '손편지 쓰기',
+  '2027 새해 목표',
+  '외국어',
+  '버킷 리스트',
+  '친구와 약속',
+  '관계',
+  '올해 단어',
+  '기록',
+  '월간 사진',
+  '고마운 마음 전하기',
+  '부모님과 식사',
+  '한 줄 일기',
   '주간 회고',
+  '연말에 돌아보기',
+]
+const completedCells = [1, 2, 7, 10, 13, 17, 19, 23]
+const completionRate = (completedCells.length / gridCells.length) * 100
+
+const templates = [
+  { emoji: '1f3af', title: '새해 목표', summary: '건강·도전·관계·기록 골고루' },
+  { emoji: '1f4aa', title: '운동 습관', summary: '운동·회복·기록을 꾸준하게' },
+  { emoji: '1f4da', title: '공부 계획', summary: '목표부터 복습·실전까지' },
+  { emoji: '1f4b0', title: '재테크 습관', summary: '예산·저축·투자를 한눈에' },
+  { emoji: '1f4bc', title: '취업 준비', summary: '지원 준비부터 면접까지' },
+  { emoji: '1f957', title: '건강한 식습관', summary: '식단·장보기·수분·기록' },
+  { emoji: '1f4d6', title: '독서 습관', summary: '고르기부터 기록·나눔까지' },
+  { emoji: '23f0', title: '하루 루틴', summary: '아침부터 저녁까지 규칙적으로' },
+  { emoji: '1f9f9', title: '집 정리', summary: '비우기·수납·청소·유지' },
+  { emoji: '1f9f3', title: '여행 준비', summary: '일정·예약·짐·현지 준비' },
+]
+
+const subGoalCells = [6, 8, 16, 18]
+
+const steps = [
+  {
+    title: '중심 목표를 정하고',
+    description: '2027년에 가장 이루고 싶은 목표 하나를 가운데에 적어요.',
+    filled: [] as number[],
+    completed: [] as number[],
+  },
+  {
+    title: '작은 행동으로 나누고',
+    description: '세부 목표 4개를 정하고, 실천할 행동으로 남은 칸을 채워요.',
+    filled: subGoalCells,
+    completed: [] as number[],
+  },
+  {
+    title: '하나씩 달성해요',
+    description: '완료한 칸을 표시하며 목표에 가까워지는 흐름을 확인해요.',
+    filled: subGoalCells,
+    completed: completedCells,
+  },
+]
+
+// 앱 온보딩의 예시 기록과 같다. 문자열 하나가 한 주(월요일부터)의 하루 완료 수다.
+const heatmapWeeks = [
+  '0100010', '1000100', '0102000', '1010010', '0120100', '1013001', '0210110', '1201020',
+  '2140201', '1320150', '2142030', '1512104', '3241270', '4153141', '2471520', '121',
 ]
 
 function StoreLinks({ compact = false }: { compact?: boolean }) {
@@ -43,7 +89,7 @@ function StoreLinks({ compact = false }: { compact?: boolean }) {
           <span className="store-button__caption">iPhone에서</span>
           <strong>App Store</strong>
         </span>
-        <span aria-hidden="true" className="store-button__arrow">↗</span>
+        <ArrowUpRightIcon className="store-button__arrow" size={18} weight="bold" aria-hidden="true" />
       </a>
       <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer" className="store-button store-button--light">
         <img className="store-button__brand-icon" src="/assets/googleplay.svg" alt="" width="22" height="22" />
@@ -51,7 +97,7 @@ function StoreLinks({ compact = false }: { compact?: boolean }) {
           <span className="store-button__caption">Android에서</span>
           <strong>Google Play</strong>
         </span>
-        <span aria-hidden="true" className="store-button__arrow">↗</span>
+        <ArrowUpRightIcon className="store-button__arrow" size={18} weight="bold" aria-hidden="true" />
       </a>
     </div>
   )
@@ -61,12 +107,12 @@ function BandalartGrid() {
   return (
     <div className="grid-card" aria-hidden="true">
       <div className="grid-card__head">
-        <span>🎯</span>
+        <span><img src="/assets/emoji/1f3af.webp" alt="" width="28" height="28" /></span>
         <div>
-          <small>올해 꼭 이루고 싶은</small>
-          <strong>나만의 반다라트</strong>
+          <small>~2027년 12월 31일</small>
+          <strong>2027 새해 목표</strong>
         </div>
-        <em>36%</em>
+        <em>{completionRate}%</em>
       </div>
       <div className="bandalart-grid">
         {gridCells.map((cell, index) => (
@@ -74,15 +120,52 @@ function BandalartGrid() {
             key={cell}
             className={[
               index === 12 ? 'is-main' : '',
-              [6, 8, 16, 18].includes(index) ? 'is-category' : '',
-              [3, 10, 15, 20].includes(index) ? 'is-complete' : '',
+              subGoalCells.includes(index) ? 'is-category' : '',
+              completedCells.includes(index) ? 'is-complete' : '',
             ].filter(Boolean).join(' ')}
           >
             {cell}
+            {completedCells.includes(index) && <CheckIcon className="grid-check" weight="bold" />}
           </span>
         ))}
       </div>
-      <div className="grid-card__progress"><span /></div>
+      <div className="grid-card__progress"><span style={{ width: `${completionRate}%` }} /></div>
+    </div>
+  )
+}
+
+function StepBoard({ filled, completed }: { filled: number[]; completed: number[] }) {
+  return (
+    <div className="step-board" aria-hidden="true">
+      {gridCells.map((cell, index) => (
+        <span
+          key={cell}
+          className={[
+            index === 12 ? 'is-main' : '',
+            filled.includes(index) ? 'is-category' : '',
+            completed.includes(index) ? 'is-complete' : '',
+          ].filter(Boolean).join(' ')}
+        />
+      ))}
+    </div>
+  )
+}
+
+function heatmapLevel(count: number) {
+  if (count >= 7) return 4
+  if (count >= 4) return 3
+  if (count >= 2) return 2
+  return count
+}
+
+function Heatmap() {
+  return (
+    <div className="heatmap" aria-hidden="true">
+      {heatmapWeeks.flatMap((week, weekIndex) =>
+        [...week].map((count, day) => (
+          <span key={`${weekIndex}-${day}`} className={`level-${heatmapLevel(Number(count))}`} />
+        )),
+      )}
     </div>
   )
 }
@@ -106,6 +189,7 @@ function App() {
           </a>
           <nav className="header-nav" aria-label="주요 메뉴">
             <a href="#how">사용 방법</a>
+            <a href="#templates">템플릿</a>
             <a href="#features">주요 기능</a>
             <a href="/privacy">개인정보처리방침</a>
           </nav>
@@ -117,10 +201,9 @@ function App() {
         <section className="hero" id="top">
           <div className="hero__inner">
             <div className="hero__copy">
-              <p className="eyebrow">부담 없는 만다라트 계획표</p>
-              <h1>큰 목표는 작게,<br />매일의 실천은<br /><mark>선명하게.</mark></h1>
+              <h1>2027년 목표,<br /><mark>한 칸씩 채워요.</mark></h1>
               <p className="hero__description">
-                이루고 싶은 목표를 25칸의 작은 행동으로 나누고,<br className="desktop-break" /> 오늘의 달성을 하나씩 채워보세요.
+                81칸 만다라트가 부담스러웠다면 5×5, 25칸이면 충분해요.<br className="desktop-break" /> 로그인 없이 새해 목표 템플릿으로 바로 시작하세요.
               </p>
               <StoreLinks />
             </div>
@@ -135,49 +218,48 @@ function App() {
         <section className="steps" id="how" aria-labelledby="steps-title">
           <div className="section-shell">
             <div className="section-heading">
-              <p className="section-label">계획이 막막할 때</p>
-              <h2 id="steps-title">목표를 이루는 과정을<br />세 단계로 가볍게 시작해요.</h2>
+              <h2 id="steps-title">새해 목표,<br />세 단계면 시작할 수 있어요.</h2>
             </div>
             <ol className="step-list">
-              <li>
-                <span>01</span>
-                <div className="step-icon" aria-hidden="true">◎</div>
-                <strong>중심 목표를 정하고</strong>
-                <p>지금 가장 이루고 싶은 목표 하나를 가운데에 적어요.</p>
-              </li>
-              <li>
-                <span>02</span>
-                <div className="step-icon step-icon--grid" aria-hidden="true">
-                  {Array.from({ length: 25 }, (_, index) => <span key={index} />)}
-                </div>
-                <strong>작은 행동으로 나누고</strong>
-                <p>목표를 실천할 수 있는 구체적인 행동으로 25칸을 채워요.</p>
-              </li>
-              <li>
-                <span>03</span>
-                <div className="step-icon" aria-hidden="true">✓</div>
-                <strong>하나씩 달성해요</strong>
-                <p>완료한 칸을 표시하며 목표에 가까워지는 흐름을 확인해요.</p>
-              </li>
+              {steps.map(({ title, description, filled, completed }, index) => (
+                <li key={title}>
+                  <StepBoard filled={filled} completed={completed} />
+                  <strong>{index + 1}. {title}</strong>
+                  <p>{description}</p>
+                </li>
+              ))}
             </ol>
           </div>
         </section>
 
-        <section className="features" id="features" aria-labelledby="features-title">
-          <div className="section-shell section-heading section-heading--features">
-            <p className="section-label">목표에만 집중할 수 있게</p>
-            <h2 id="features-title">계획부터 기록까지,<br />반다라트가 단순하게 정리할게요.</h2>
+        <section className="templates" id="templates" aria-labelledby="templates-title">
+          <div className="section-shell">
+            <div className="section-heading">
+              <h2 id="templates-title">빈칸이 막막하면<br />템플릿 10종을 쓰세요.</h2>
+            </div>
+            <ul className="template-list" role="list">
+              {templates.map(({ emoji, title, summary }) => (
+                <li key={title}>
+                  <img src={`/assets/emoji/${emoji}.webp`} alt="" width="40" height="40" loading="lazy" />
+                  <strong>{title}</strong>
+                  <p>{summary}</p>
+                </li>
+              ))}
+            </ul>
           </div>
+        </section>
 
+        <section className="features" id="features" aria-label="주요 기능">
           <article className="feature feature--dark">
             <div className="feature__inner">
               <div className="feature__copy">
-                <span className="feature__number">01</span>
-                <h3>25칸에 꿈을 담아보세요</h3>
-                <p>큰 목표와 연결되는 여덟 가지 방향을 정하고, 매일 실천할 수 있는 행동으로 구체화해요.</p>
+                <h2>한 해 계획이<br />한 화면에 담겨요</h2>
+                <p>핵심 목표 하나를 네 가지 방향으로 나누고, 스무 칸의 실천으로 구체화해요.</p>
               </div>
               <div className="phone-stage phone-stage--mint">
-                <img src="/assets/screen-01.png" alt="25칸으로 구성된 반다라트 목표 화면" width="1080" height="1920" loading="lazy" />
+                <div className="phone phone--full">
+                  <img src="/assets/screen-goal.webp" alt="2027 갓생 살기 목표를 25칸으로 나눈 반다라트 화면" width="720" height="1397" loading="lazy" />
+                </div>
               </div>
             </div>
           </article>
@@ -185,12 +267,13 @@ function App() {
           <article className="feature feature--light">
             <div className="feature__inner feature__inner--reverse">
               <div className="feature__copy">
-                <span className="feature__number">02</span>
-                <h3>색과 이모지로<br />나답게 구분해요</h3>
+                <h2>색과 이모지로<br />나답게 구분해요</h2>
                 <p>목표에 어울리는 이모지와 색상을 고르고 마감일과 메모를 더해, 다시 보고 싶은 계획을 만들어요.</p>
               </div>
               <div className="phone-stage phone-stage--sky">
-                <img src="/assets/screen-02.png" alt="목표 이모지와 색상, 마감일을 수정하는 반다라트 화면" width="1080" height="1920" loading="lazy" />
+                <div className="phone phone--short">
+                  <img src="/assets/screen-edit.webp" alt="목표 이모지와 색상 테마를 고르는 반다라트 화면" width="720" height="1565" loading="lazy" />
+                </div>
               </div>
             </div>
           </article>
@@ -198,34 +281,64 @@ function App() {
           <article className="feature feature--soft">
             <div className="feature__inner">
               <div className="feature__copy">
-                <span className="feature__number">03</span>
-                <h3>여러 개의 목표도<br />한곳에서 관리해요</h3>
+                <h2>여러 개의 목표도<br />한곳에서 관리해요</h2>
                 <p>운동, 공부, 저축처럼 서로 다른 목표를 각각의 반다라트로 만들고 달성률을 한눈에 확인해요.</p>
               </div>
               <div className="phone-stage phone-stage--yellow">
-                <img src="/assets/screen-03.png" alt="여러 반다라트와 달성률을 보여주는 목록 화면" width="1080" height="1920" loading="lazy" />
+                <div className="phone">
+                  <img src="/assets/screen-list.webp" alt="여러 반다라트와 달성률을 보여주는 목록 화면" width="720" height="1565" loading="lazy" />
+                </div>
               </div>
             </div>
           </article>
         </section>
 
         <section className="support" aria-labelledby="support-title">
-          <div className="support__inner">
-            <div>
-              <p className="section-label">꾸준함을 돕는 작은 기능</p>
-              <h2 id="support-title">눈이 편한 다크 모드부터<br />저장과 공유까지.</h2>
-              <p>계획을 이미지로 남겨 공유하고, 기기 설정에 맞는 화면으로 언제든 편하게 확인하세요.</p>
+          <div className="section-shell">
+            <div className="section-heading">
+              <h2 id="support-title">작심삼일을 막아주는<br />기록과 알림.</h2>
             </div>
-            <div className="support__cards" aria-hidden="true">
-              <div className="support-card support-card--dark">
-                <span>☾</span>
-                <strong>다크 모드</strong>
-                <small>늦은 시간에도 편안하게</small>
+            <div className="habit">
+              <div className="habit__record">
+                <div>
+                  <h3>16주 잔디와 연속 달성</h3>
+                  <p>완료한 날이 쌓일수록 칸이 진해져요.</p>
+                </div>
+                <Heatmap />
               </div>
-              <div className="support-card support-card--white">
-                <span>↗</span>
-                <strong>저장과 공유</strong>
-                <small>나의 계획을 가까운 사람과</small>
+              <dl className="habit__list">
+                <div>
+                  <dt>주간 회고와 마감일 알림</dt>
+                  <dd>한 주를 돌아보고 중요한 날을 챙겨요.</dd>
+                </div>
+                <div>
+                  <dt>홈 화면 위젯</dt>
+                  <dd>앱을 열지 않아도 진행률이 보여요.</dd>
+                </div>
+                <div>
+                  <dt>클라우드 백업</dt>
+                  <dd>앱을 다시 설치해도 같은 기기에서 복원해요.</dd>
+                </div>
+              </dl>
+            </div>
+            <div className="support__cards">
+              <div className="support-card support-card--dark">
+                <div>
+                  <strong>다크 모드</strong>
+                  <p>늦은 밤에도 눈이 편안해요.</p>
+                </div>
+                <div className="phone">
+                  <img src="/assets/screen-dark.webp" alt="다크 모드로 본 반다라트 화면" width="720" height="1565" loading="lazy" />
+                </div>
+              </div>
+              <div className="support-card support-card--share">
+                <div>
+                  <strong>9:16 스토리 공유</strong>
+                  <p>새해 다짐을 이미지 한 장으로 남겨요.</p>
+                </div>
+                <div className="story-card">
+                  <BandalartGrid />
+                </div>
               </div>
             </div>
           </div>
@@ -243,8 +356,8 @@ function App() {
             />
             <div className="download__content">
               <div className="download__copy">
-                <p>오늘의 한 칸부터 시작해요</p>
-                <h2 id="download-title">지금 반다라트를<br />시작해 보세요.</h2>
+                <h2 id="download-title">2027년의 첫 칸,<br />오늘 채워보세요.</h2>
+                <p>무료로 시작할 수 있고, 로그인도 필요 없어요.</p>
               </div>
               <StoreLinks compact />
             </div>
