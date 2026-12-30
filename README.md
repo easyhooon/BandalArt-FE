@@ -27,7 +27,7 @@ npm run build
 1. Vercel에서 `easyhooon/BandalArt-FE` 저장소를 가져옵니다.
 2. Framework Preset은 Vite, Build Command는 `npm run build`, Output Directory는 `dist`를 사용합니다.
 3. production URL이 확정되면 Google Play와 App Store의 개발자 웹사이트를 같은 URL로 갱신합니다.
-4. `public/og.png`의 절대 production URL을 `index.html`의 `og:image`와 `twitter:image`에 추가합니다.
+4. `public/og-2027.png`의 절대 production URL을 `index.html`의 `og:image`와 `twitter:image`에 추가합니다.
 
 ## app-ads.txt
 

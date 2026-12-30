@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, CheckIcon } from '@phosphor-icons/react'
+import { ArrowUpRightIcon } from '@phosphor-icons/react'
 import PrivacyPolicy from './PrivacyPolicy'
 import { getPrivacyLocale } from './privacyRoutes'
 
@@ -103,6 +103,43 @@ function StoreLinks({ compact = false }: { compact?: boolean }) {
   )
 }
 
+// 앱의 BandalartChart와 같은 배치. 세부 목표마다 2×3 또는 3×2 묶음으로 나뉜다.
+const boardGroups = [
+  [0, 1, 2, 5, 6, 7],
+  [3, 4, 8, 9, 13, 14],
+  [10, 11, 15, 16, 20, 21],
+  [17, 18, 19, 22, 23, 24],
+]
+
+function BandalartBoard({ filled, completed, showLabels = false }: { filled: number[]; completed: number[]; showLabels?: boolean }) {
+  return (
+    <div className="bandalart-board" aria-hidden="true">
+      {boardGroups.map((group) => (
+        <div key={group[0]} className="bandalart-board__group">
+          {group.map((index) => (
+            <span
+              key={index}
+              className={[
+                filled.includes(index) ? 'is-category' : '',
+                completed.includes(index) ? 'is-complete' : '',
+              ].filter(Boolean).join(' ')}
+            >
+              {showLabels && <b>{gridCells[index]}</b>}
+              {completed.includes(index) && (
+                <svg viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="9.25" />
+                  <path d="M6.109 10.556 8.068 12.123C8.528 12.491 9.195 12.436 9.588 11.998L13.887 7.222" />
+                </svg>
+              )}
+            </span>
+          ))}
+        </div>
+      ))}
+      <span className="is-main">{showLabels && <b>{gridCells[12]}</b>}</span>
+    </div>
+  )
+}
+
 function BandalartGrid() {
   return (
     <div className="grid-card" aria-hidden="true">
@@ -114,39 +151,8 @@ function BandalartGrid() {
         </div>
         <em>{completionRate}%</em>
       </div>
-      <div className="bandalart-grid">
-        {gridCells.map((cell, index) => (
-          <span
-            key={cell}
-            className={[
-              index === 12 ? 'is-main' : '',
-              subGoalCells.includes(index) ? 'is-category' : '',
-              completedCells.includes(index) ? 'is-complete' : '',
-            ].filter(Boolean).join(' ')}
-          >
-            {cell}
-            {completedCells.includes(index) && <CheckIcon className="grid-check" weight="bold" />}
-          </span>
-        ))}
-      </div>
+      <BandalartBoard filled={subGoalCells} completed={completedCells} showLabels />
       <div className="grid-card__progress"><span style={{ width: `${completionRate}%` }} /></div>
-    </div>
-  )
-}
-
-function StepBoard({ filled, completed }: { filled: number[]; completed: number[] }) {
-  return (
-    <div className="step-board" aria-hidden="true">
-      {gridCells.map((cell, index) => (
-        <span
-          key={cell}
-          className={[
-            index === 12 ? 'is-main' : '',
-            filled.includes(index) ? 'is-category' : '',
-            completed.includes(index) ? 'is-complete' : '',
-          ].filter(Boolean).join(' ')}
-        />
-      ))}
     </div>
   )
 }
@@ -223,7 +229,7 @@ function App() {
             <ol className="step-list">
               {steps.map(({ title, description, filled, completed }, index) => (
                 <li key={title}>
-                  <StepBoard filled={filled} completed={completed} />
+                  <BandalartBoard filled={filled} completed={completed} />
                   <strong>{index + 1}. {title}</strong>
                   <p>{description}</p>
                 </li>
