@@ -1,6 +1,8 @@
-import { ArrowUpRightIcon } from '@phosphor-icons/react'
+import { useState, type CSSProperties } from 'react'
+import { ArrowUpRightIcon, PlusIcon } from '@phosphor-icons/react'
 import PrivacyPolicy from './PrivacyPolicy'
 import { getPrivacyLocale } from './privacyRoutes'
+import { templates } from './templates'
 
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nexters.bandalart'
 const APP_STORE_URL =
@@ -37,19 +39,6 @@ const gridCells = [
 ]
 const completedCells = [1, 2, 7, 10, 13, 17, 19, 23]
 const completionRate = (completedCells.length / gridCells.length) * 100
-
-const templates = [
-  { emoji: '1f3af', title: '새해 목표', summary: '건강·도전·관계·기록 골고루' },
-  { emoji: '1f4aa', title: '운동 습관', summary: '운동·회복·기록을 꾸준하게' },
-  { emoji: '1f4da', title: '공부 계획', summary: '목표부터 복습·실전까지' },
-  { emoji: '1f4b0', title: '재테크 습관', summary: '예산·저축·투자를 한눈에' },
-  { emoji: '1f4bc', title: '취업 준비', summary: '지원 준비부터 면접까지' },
-  { emoji: '1f957', title: '건강한 식습관', summary: '식단·장보기·수분·기록' },
-  { emoji: '1f4d6', title: '독서 습관', summary: '고르기부터 기록·나눔까지' },
-  { emoji: '23f0', title: '하루 루틴', summary: '아침부터 저녁까지 규칙적으로' },
-  { emoji: '1f9f9', title: '집 정리', summary: '비우기·수납·청소·유지' },
-  { emoji: '1f9f3', title: '여행 준비', summary: '일정·예약·짐·현지 준비' },
-]
 
 const subGoalCells = [6, 8, 16, 18]
 
@@ -111,7 +100,7 @@ const boardGroups = [
   [17, 18, 19, 22, 23, 24],
 ]
 
-function BandalartBoard({ filled, completed, showLabels = false }: { filled: number[]; completed: number[]; showLabels?: boolean }) {
+function BandalartBoard({ filled, completed, labels }: { filled: number[]; completed: number[]; labels?: string[] }) {
   return (
     <div className="bandalart-board" aria-hidden="true">
       {boardGroups.map((group) => (
@@ -124,7 +113,7 @@ function BandalartBoard({ filled, completed, showLabels = false }: { filled: num
                 completed.includes(index) ? 'is-complete' : '',
               ].filter(Boolean).join(' ')}
             >
-              {showLabels && <b>{gridCells[index]}</b>}
+              {labels && (labels[index] ? <b>{labels[index]}</b> : <PlusIcon className="cell-plus" weight="bold" />)}
               {completed.includes(index) && (
                 <svg viewBox="0 0 20 20">
                   <circle cx="10" cy="10" r="9.25" />
@@ -135,7 +124,7 @@ function BandalartBoard({ filled, completed, showLabels = false }: { filled: num
           ))}
         </div>
       ))}
-      <span className="is-main">{showLabels && <b>{gridCells[12]}</b>}</span>
+      <span className="is-main">{labels && <b>{labels[12]}</b>}</span>
     </div>
   )
 }
@@ -151,8 +140,62 @@ function BandalartGrid() {
         </div>
         <em>{completionRate}%</em>
       </div>
-      <BandalartBoard filled={subGoalCells} completed={completedCells} showLabels />
+      <BandalartBoard filled={subGoalCells} completed={completedCells} labels={gridCells} />
       <div className="grid-card__progress"><span style={{ width: `${completionRate}%` }} /></div>
+    </div>
+  )
+}
+
+function templateCells({ title, subGoals }: (typeof templates)[number]) {
+  const cells = Array<string>(25).fill('')
+  cells[12] = title
+  boardGroups.forEach((group, groupIndex) => {
+    const subGoal = subGoals[groupIndex]
+    const taskCells = group.filter((index) => !subGoalCells.includes(index))
+    cells[subGoalCells[groupIndex]] = subGoal.title
+    subGoal.tasks.forEach((task, taskIndex) => { cells[taskCells[taskIndex]] = task })
+  })
+  return cells
+}
+
+function mainColor(color: string) {
+  return { '--main-color': color } as CSSProperties
+}
+
+function TemplatePicker() {
+  const [selected, setSelected] = useState(templates[0])
+
+  return (
+    <div className="template-picker">
+      <ul className="template-list" role="list">
+        {templates.map((template) => (
+          <li key={template.title}>
+            <button type="button" style={mainColor(template.color)} aria-pressed={template === selected} onClick={() => setSelected(template)}>
+              <img src={`/assets/emoji/${template.emoji}.webp`} alt="" width="40" height="40" loading="lazy" />
+              <span>
+                <strong>{template.title}</strong>
+                <small>{template.summary}</small>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="template-preview">
+        <div className="template-preview__text" aria-live="polite">
+          <h3>{selected.title} 템플릿</h3>
+          <p>{selected.summary}</p>
+        </div>
+        <ul className="visually-hidden">
+          {selected.subGoals.map(({ title, tasks }) => (
+            <li key={title}>{title}: {tasks.join(', ')}</li>
+          ))}
+        </ul>
+        <div className="template-preview__board" key={selected.title} style={mainColor(selected.color)}>
+          <BandalartBoard filled={subGoalCells} completed={[]} labels={templateCells(selected)} />
+        </div>
+        <p className="template-preview__hint">남은 칸은 내 목표로 채우면 돼요.</p>
+        <StoreLinks compact />
+      </div>
     </div>
   )
 }
@@ -242,16 +285,9 @@ function App() {
           <div className="section-shell">
             <div className="section-heading">
               <h2 id="templates-title">빈칸이 막막하면<br />템플릿 10종을 쓰세요.</h2>
+              <p>하나를 눌러 어떤 목표가 들어 있는지 보세요.</p>
             </div>
-            <ul className="template-list" role="list">
-              {templates.map(({ emoji, title, summary }) => (
-                <li key={title}>
-                  <img src={`/assets/emoji/${emoji}.webp`} alt="" width="40" height="40" loading="lazy" />
-                  <strong>{title}</strong>
-                  <p>{summary}</p>
-                </li>
-              ))}
-            </ul>
+            <TemplatePicker />
           </div>
         </section>
 
