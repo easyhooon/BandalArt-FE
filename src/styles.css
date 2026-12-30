@@ -364,59 +364,109 @@ img {
   font-weight: 700;
 }
 
-.bandalart-grid {
+/* 앱 BandalartChart의 치수를 그대로 옮긴다. --dp는 표 한 변을 360dp로 볼 때의 1dp다. */
+.bandalart-board {
+  container-type: inline-size;
+  aspect-ratio: 1;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
+  grid-template: repeat(5, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr));
 }
 
-.bandalart-grid span {
-  aspect-ratio: 1;
+.bandalart-board > * {
+  --dp: calc(100cqw / 360);
+}
+
+.bandalart-board__group {
+  display: grid;
+  gap: calc(4 * var(--dp));
+  padding: calc(3 * var(--dp));
+  border-radius: calc(12 * var(--dp));
+  background: #e5e7eb;
+}
+
+.bandalart-board__group:nth-child(1) {
+  grid-area: 1 / 1 / 3 / 4;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  margin: 0 var(--dp) var(--dp) 0;
+}
+
+.bandalart-board__group:nth-child(2) {
+  grid-area: 1 / 4 / 4 / 6;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  margin: 0 0 var(--dp) var(--dp);
+}
+
+.bandalart-board__group:nth-child(3) {
+  grid-area: 3 / 1 / 6 / 3;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  margin: var(--dp) var(--dp) 0 0;
+}
+
+.bandalart-board__group:nth-child(4) {
+  grid-area: 4 / 3 / 6 / 6;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  margin: var(--dp) 0 0 var(--dp);
+}
+
+.bandalart-board span {
+  position: relative;
   min-width: 0;
   display: grid;
   place-items: center;
-  padding: 5px;
-  border: 1px solid #edf0f3;
-  border-radius: 9px;
-  color: #4b5563;
+  border-radius: calc(10 * var(--dp));
+  color: #111827;
   background: #ffffff;
-  position: relative;
-  font-size: 13px;
+}
+
+.bandalart-board b {
+  padding-inline: calc(4 * var(--dp));
+  font-size: calc(12 * var(--dp));
   font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.04em;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
   text-align: center;
   word-break: keep-all;
 }
 
-.bandalart-grid .is-main {
-  color: var(--ink);
-  background: var(--mint);
+.bandalart-board .is-main {
+  grid-area: 3 / 3;
+  background: #3fffba;
+}
+
+.bandalart-board .is-category {
+  color: #3fffba;
+  background: #111827;
+}
+
+.bandalart-board .is-main b,
+.bandalart-board .is-category b {
   font-weight: 700;
 }
 
-.bandalart-grid .is-category {
-  color: var(--mint);
-  background: var(--ink);
-  font-weight: 700;
+.bandalart-board .is-complete {
+  background: #d1d5db;
 }
 
-.bandalart-grid .is-complete {
-  color: #6b7280;
-  background: #e5e7eb;
-}
-
-.bandalart-grid .grid-check {
-  position: absolute;
-  right: 5px;
-  bottom: 5px;
-  width: 18px;
-  height: 18px;
-  padding: 3px;
-  border: 1.5px solid #6b7280;
-  border-radius: 50%;
+.bandalart-board .is-complete b {
   color: #4b5563;
-  background: #ffffff;
+  opacity: 0.6;
+}
+
+.bandalart-board svg {
+  position: absolute;
+  right: calc(4 * var(--dp));
+  bottom: calc(4 * var(--dp));
+  width: calc(20 * var(--dp));
+  height: calc(20 * var(--dp));
+  fill: #ffffff;
+  stroke: #6b7280;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bandalart-board path {
+  fill: none;
 }
 
 .grid-card__progress {
@@ -474,34 +524,9 @@ img {
   background: var(--cloud);
 }
 
-.step-board {
+.step-list .bandalart-board {
   width: 132px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 3px;
   margin-bottom: 32px;
-}
-
-.step-board span {
-  aspect-ratio: 1;
-  border-radius: 5px;
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-
-.step-board .is-main {
-  background: var(--mint);
-  box-shadow: none;
-}
-
-.step-board .is-category {
-  background: var(--ink);
-  box-shadow: none;
-}
-
-.step-board .is-complete {
-  background: #c5cad3;
-  box-shadow: none;
 }
 
 .step-list strong {
@@ -815,19 +840,6 @@ img {
 
 .story-card .grid-card__head strong {
   font-size: 18px;
-}
-
-.story-card .bandalart-grid span {
-  padding: 3px;
-  font-size: 10px;
-}
-
-.story-card .grid-check {
-  right: 3px;
-  bottom: 3px;
-  width: 14px;
-  height: 14px;
-  padding: 2px;
 }
 
 .download {
@@ -1220,25 +1232,6 @@ img {
   .grid-card {
     padding: 16px;
     border-radius: 24px;
-  }
-
-  .bandalart-grid span {
-    padding: 3px;
-    border-radius: 8px;
-    font-size: 11px;
-  }
-
-  .bandalart-grid .grid-check {
-    right: 2px;
-    bottom: 2px;
-    width: 12px;
-    height: 12px;
-    padding: 1px;
-    border-width: 1px;
-  }
-
-  .bandalart-grid span.is-complete {
-    padding-bottom: 12px;
   }
 
   .store-links {
