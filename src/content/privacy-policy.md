@@ -6,7 +6,7 @@ korean-privacy-terms e390f7b9feb825e368c26726363ea5ce11a34083의 KR-PIPA 구조�
 
 # 반다라트 개인정보처리방침
 
-시행일: 2026년 11월 19일
+시행일: 2026년 12월 30일
 
 이지훈(이하 “운영자”)은 반다라트 모바일 애플리케이션(이하 “서비스”) 이용자의 개인정보를 중요하게 생각합니다. 이 방침은 대한민국 개인정보 보호법을 기본으로 하며, 미국 및 일본 이용자에게도 아래의 지역별 권리를 제공합니다.
 
@@ -23,6 +23,7 @@ korean-privacy-terms e390f7b9feb825e368c26726363ea5ce11a34083의 KR-PIPA 구조�
 | Firebase Crashlytics | 충돌 스택 추적, 충돌 당시 앱 상태, 기기·운영체제 정보, 앱 버전, 충돌 시각, Crashlytics 설치 UUID·Firebase 설치 ID·세션 ID | 오류 진단, 안정성 및 보안 개선 | 수집일부터 90일 후 삭제 절차를 시작합니다. |
 | Firebase Remote Config | 국가·언어·시간대 코드, 운영체제·플랫폼 버전, 앱 ID·패키지명·앱 버전·SDK 버전, Firebase 설치 ID | 앱 업데이트 없이 기능 설정을 안전하게 제공하고 서비스 품질을 유지 | 서비스 제공 중 보유하며, 삭제 요청에 따라 Firebase 설치 ID 삭제를 요청합니다. Google은 삭제 요청 후 라이브·백업 시스템에서 관련 데이터를 제거하는 데 최대 180일이 걸릴 수 있습니다. |
 | Google AdMob — Android·iOS | IP 주소와 그로부터 파생된 대략적 위치, 광고 노출·탭·동영상 조회와 같은 상호작용, 앱·광고 SDK 성능 및 진단 정보, 광고 ID 또는 앱·개발자 범위의 기기 식별자, 기기·브라우저 정보 | 맞춤형 또는 비맞춤형 광고 제공, 노출 빈도 제한, 집계 보고, 광고 부정 사용 방지 | 사용자 활동 보고서는 90일, 광고 활동·코호트·개인정보 메시지 보고서는 최대 2,555일. 광고 서버 로그의 IP 일부는 9개월 후, 쿠키 정보는 18개월 후 익명화됩니다. 보안·부정 사용 방지 또는 법적 의무에 필요한 정보는 Google 정책에 따라 더 오래 보관될 수 있습니다. |
+| Vercel Web Analytics — 소개 웹사이트 | 방문 시각, 방문한 페이지 주소, 유입 경로(리퍼러), IP 주소에서 파생된 대략적 지역, 운영체제·브라우저·기기 종류, 요청 정보로 만든 방문자 구분용 해시. 제3자 쿠키는 사용하지 않습니다. | 웹사이트 방문 수와 유입 경로(공유 이미지 QR 포함) 집계 | 방문자 구분용 해시는 24시간 후 폐기됩니다. 운영자는 최근 1개월의 방문 통계를 조회하며, 그 밖의 보관은 Vercel 정책에 따릅니다. |
 
 운영자는 회원가입과 로그인 기능을 제공하지 않습니다. 목표 데이터는 이용자가 클라우드 백업을 실행한 경우에만 운영자가 이용하는 Supabase 서버에 저장되며, 실시간 동기화나 다른 기기로의 복원은 제공하지 않습니다. 사용자가 사진 보관함 저장을 선택하면 생성된 이미지는 사용자의 기기에만 저장되며 운영자에게 전송되지 않습니다.
 
@@ -53,6 +54,7 @@ iOS 버전은 실행 시 Apple의 앱 추적 투명성(ATT) 권한을 요청하�
 | Google LLC 및 Firebase 재수탁자 | Firebase Analytics, Crashlytics, Remote Config 제공 | 제1조의 Firebase 항목 | 미국 및 Google 또는 그 대리인이 시설을 운영하는 국가 |
 | Google LLC 및 Google의 승인된 광고 기술 제공업체 | Android·iOS 맞춤형·비맞춤형 광고 제공·측정·부정 사용 방지 | 제1조의 AdMob 항목. 비맞춤형 광고 요청에서는 광고 ID와 Google 사용자 ID 같은 식별자를 제거하지만, 축약된 IP 주소와 user-agent 같은 신호가 전송될 수 있습니다. | 미국 및 각 광고 기술 제공업체의 처리 국가 |
 | Supabase, Inc. | 클라우드 백업 저장소 제공 | 제1조의 클라우드 백업 항목 | 대한민국(서울, AWS ap-northeast-2) |
+| Vercel Inc. | 소개 웹사이트 호스팅 및 방문 집계 | 제1조의 Vercel Web Analytics 항목 | 미국 및 Vercel이 사업을 운영하는 국가 |
 
 처리자 목록과 소재 국가는 서비스 구성 및 공급자 정책 변경에 따라 달라질 수 있습니다. 최신 Google 재수탁자와 광고 기술 제공업체는 다음 페이지에서 확인할 수 있습니다.
 
@@ -66,6 +68,7 @@ iOS 버전은 실행 시 Apple의 앱 추적 투명성(ATT) 권한을 요청하�
 | 수령인 및 문의처 | 이전 국가 | 이전 시점·방법 | 이전 항목 | 목적 | 보유기간 |
 |---|---|---|---|---|---|
 | Google LLC, Google Privacy Help: https://support.google.com/policies/troubleshooter/7575787 | 미국 및 Google 또는 대리인이 시설을 운영하는 국가 | 앱 실행, 분석 이벤트·충돌 발생, 원격 설정 조회 또는 Android·iOS 광고 요청 시 암호화된 네트워크로 전송 | 제1조의 Firebase 및 AdMob 항목 | 분석, 오류 진단, 원격 설정, 맞춤형·비맞춤형 광고, 보안·부정 사용 방지 | 제1조의 각 보유기간 |
+| Vercel Inc., privacy@vercel.com | 미국 및 Vercel이 사업을 운영하는 국가 | 소개 웹사이트 방문 시 암호화된 네트워크로 전송 | 제1조의 Vercel Web Analytics 항목 | 웹사이트 방문 집계 | 제1조의 보유기간 |
 
 이용자는 운영자에게 국외 이전 중지 또는 삭제를 요청할 수 있습니다. 필수적인 원격 설정·오류 진단·광고 처리를 거부하면 일부 분석 기능이 중단되고 광고가 제한되거나 제공되지 않을 수 있으나, 기기 내 목표 관리 기능은 계속 사용할 수 있습니다.
 
@@ -118,12 +121,13 @@ iOS 버전은 실행 시 Apple의 앱 추적 투명성(ATT) 권한을 요청하�
 - 최초 시행: 2024년 11월 22일
 - 전면 개정: 2026년 8월 10일
 - 개정 시행: 2026년 11월 19일 (동의 기반 맞춤형 광고)
+- 개정 시행: 2026년 12월 30일 (소개 웹사이트 방문 집계)
 
 ---
 
 # Bandalart Privacy Policy
 
-Effective date: November 19, 2026
+Effective date: December 30, 2026
 
 Jihoon Lee (the “Operator”) respects the privacy of users of the Bandalart mobile application (the “Service”). This Policy is based primarily on the Personal Information Protection Act of South Korea and also provides the regional rights described below to users in the United States and Japan.
 
@@ -140,6 +144,7 @@ The Service is intended only for users aged 14 or older. The Operator does not k
 | Firebase Crashlytics | Crash stack traces and app state; device and OS data; app version and crash time; Crashlytics installation UUID, Firebase installation ID, and session ID | Error diagnosis, reliability, and security | Deletion begins 90 days after collection. |
 | Firebase Remote Config | Country, language and time-zone codes; OS and platform version; app ID, package name, app and SDK versions; Firebase installation ID | Secure remote configuration and service quality | While needed to provide the Service. Following a deletion request, removal from Google’s live and backup systems may take up to 180 days. |
 | Google AdMob — Android and iOS | IP address and approximate location; ad impressions, taps and video views; app and SDK diagnostics; advertising ID or other app- or developer-bounded device identifiers; device and browser data | Personalized or non-personalized ads, frequency capping, aggregate reporting, fraud prevention | User Activity reports: 90 days. Ads Activity, Cohort, and Privacy & Messaging reports: up to 2,555 days. Google anonymizes part of IP addresses in advertising server logs after 9 months and cookie data after 18 months. Limited security, fraud-prevention, and legal records may be kept longer under Google’s policies. |
+| Vercel Web Analytics — website | Visit time; page address; referrer; approximate region derived from IP address; OS, browser, and device type; a hash created from the request to distinguish visitors. No third-party cookies are used. | Counting website visits and their sources, including QR codes on shared images | The visitor hash is discarded after 24 hours. The Operator can view the most recent month of visit statistics; any other retention follows Vercel’s policies. |
 
 The Service has no account or login. Goal data is stored on the Supabase server used by the Operator only when the user runs a cloud backup; real-time sync and restoring to another device are not provided. Images saved to the photo library at the user’s request remain on the device and are not sent to the Operator.
 
@@ -159,7 +164,7 @@ Users may reset or delete their advertising ID in Android privacy settings, mana
 
 ## 3. Service providers and disclosure
 
-The Operator does not sell personal information. Google LLC and its subprocessors provide Firebase Analytics, Crashlytics, Remote Config, and AdMob for Android and iOS. Data described in Section 1 may be processed in the United States and other locations where Google, its agents, or approved ad technology providers operate facilities. Supabase, Inc. provides the cloud backup storage, and backup data is stored in the Republic of Korea (Seoul, AWS ap-northeast-2).
+The Operator does not sell personal information. Google LLC and its subprocessors provide Firebase Analytics, Crashlytics, Remote Config, and AdMob for Android and iOS. Data described in Section 1 may be processed in the United States and other locations where Google, its agents, or approved ad technology providers operate facilities. Supabase, Inc. provides the cloud backup storage, and backup data is stored in the Republic of Korea (Seoul, AWS ap-northeast-2). Vercel Inc. hosts the website and provides its visit analytics, and may process that data in the United States and other jurisdictions where it operates.
 
 For non-personalized ad requests, identifiers such as advertising ID and Google user ID are removed, while signals such as truncated IP address and user-agent may still be sent. Current provider lists are available at:
 
@@ -170,7 +175,7 @@ Where required by law, the Operator will obtain separate consent or provide a me
 
 ## 4. International transfers
 
-Data is transferred to Google LLC in the United States and other Google processing locations over encrypted networks when the app launches, an analytics event or crash occurs, Remote Config is queried, or the Android or iOS app requests an ad. The information, purposes, and retention periods are listed in Section 1. Google privacy contact: https://support.google.com/policies/troubleshooter/7575787.
+Data is transferred to Google LLC in the United States and other Google processing locations over encrypted networks when the app launches, an analytics event or crash occurs, Remote Config is queried, or the Android or iOS app requests an ad. The information, purposes, and retention periods are listed in Section 1. Google privacy contact: https://support.google.com/policies/troubleshooter/7575787. When a user visits the website, the Vercel Web Analytics data listed in Section 1 is transferred to Vercel Inc. over encrypted networks. Vercel privacy contact: privacy@vercel.com.
 
 Users may request cessation or deletion of an international transfer. Firebase analytics or diagnostics may stop and ads may be limited or unavailable, but on-device goal management remains available.
 
@@ -209,12 +214,13 @@ Changes will be announced in the app or on the published policy page before they
 - First effective: November 22, 2024
 - Full revision: August 10, 2026
 - Revision effective: November 19, 2026 (consent-based personalized ads)
+- Revision effective: December 30, 2026 (website visit analytics)
 
 ---
 
 # Bandalart プライバシーポリシー
 
-施行日：2026年11月19日
+施行日：2026年12月30日
 
 イ・ジフン（以下「運営者」）は、Bandalartモバイルアプリ（以下「本サービス」）の利用者のプライバシーを尊重します。本ポリシーは韓国の個人情報保護法を主な基準とし、米国および日本の利用者にも以下の地域別権利を提供します。
 
@@ -231,6 +237,7 @@ Changes will be announced in the app or on the published policy page before they
 | Firebase Crashlytics | クラッシュのスタックトレース、アプリ状態、端末・OS情報、アプリバージョン、発生時刻、CrashlyticsインストールUUID、FirebaseインストールID、セッションID | 不具合診断、安定性・セキュリティ向上 | 収集から90日後に削除処理を開始します。 |
 | Firebase Remote Config | 国・言語・タイムゾーン、OS・プラットフォーム、アプリID・パッケージ名・アプリ/SDKバージョン、FirebaseインストールID | 安全な遠隔設定および品質維持 | サービス提供中。削除依頼後、Googleの稼働・バックアップシステムからの削除に最大180日かかる場合があります。 |
 | Google AdMob（Android・iOS） | IPアドレスとおおよその位置、広告表示・タップ・動画視聴、アプリ・SDK診断情報、広告IDまたはアプリ・開発者単位の端末識別子、端末・ブラウザ情報 | パーソナライズ広告または非パーソナライズ広告、表示回数制限、集計、詐欺防止 | User Activityは90日、Ads Activity・Cohort・Privacy & Messagingは最大2,555日。広告サーバーログのIPの一部は9か月後、Cookie情報は18か月後に匿名化されます。セキュリティ、詐欺防止、法令対応の記録はGoogleの方針により長く保存される場合があります。 |
+| Vercel Web Analytics（紹介ウェブサイト） | 訪問日時、閲覧ページのアドレス、参照元、IPアドレスから推定されるおおよその地域、OS・ブラウザ・端末の種類、リクエスト情報から生成した訪問者区別用ハッシュ。第三者Cookieは使用しません。 | ウェブサイトの訪問数と流入元（共有画像のQRを含む）の集計 | 訪問者区別用ハッシュは24時間後に破棄されます。運営者は直近1か月の訪問統計を閲覧し、その他の保存はVercelの方針に従います。 |
 
 本サービスにはアカウントやログインはありません。目標データは、利用者がクラウドバックアップを実行した場合にのみ運営者が利用するSupabaseサーバーに保存され、リアルタイム同期や他の端末への復元は提供しません。利用者が写真ライブラリへの保存を選択した画像は端末内に保存され、運営者へ送信されません。
 
@@ -250,7 +257,7 @@ iOS版は起動時にAppleのApp Tracking Transparency（ATT）の許可を求�
 
 ## 3. 委託先および第三者への提供
 
-運営者は個人情報を販売しません。Google LLCとその再委託先はFirebase Analytics、Crashlytics、Remote ConfigおよびAndroid・iOS向けAdMobを提供し、第1項の情報を米国その他Google、代理人または承認済み広告技術事業者の施設所在地で処理する場合があります。Supabase, Inc.はクラウドバックアップの保存先を提供し、バックアップデータは大韓民国（ソウル、AWS ap-northeast-2）に保存されます。
+運営者は個人情報を販売しません。Google LLCとその再委託先はFirebase Analytics、Crashlytics、Remote ConfigおよびAndroid・iOS向けAdMobを提供し、第1項の情報を米国その他Google、代理人または承認済み広告技術事業者の施設所在地で処理する場合があります。Supabase, Inc.はクラウドバックアップの保存先を提供し、バックアップデータは大韓民国（ソウル、AWS ap-northeast-2）に保存されます。Vercel Inc.は紹介ウェブサイトのホスティングと訪問集計を提供し、その情報を米国およびVercelが事業を行う国で処理する場合があります。
 
 非パーソナライズ広告のリクエストでは、広告IDやGoogleユーザーIDなどは除去されますが、短縮されたIPアドレスやuser-agentなどは送信される場合があります。最新の事業者一覧：
 
@@ -261,7 +268,7 @@ iOS版は起動時にAppleのApp Tracking Transparency（ATT）の許可を求�
 
 ## 4. 国外移転
 
-アプリの起動、分析イベント・クラッシュの発生、Remote Configの照会、またはAndroid・iOS広告リクエスト時に、第1項の情報が暗号化通信によりGoogle LLC（米国およびその他の処理拠点）へ移転されます。目的と保存期間は第1項のとおりです。Googleへのプライバシー問い合わせ：https://support.google.com/policies/troubleshooter/7575787
+アプリの起動、分析イベント・クラッシュの発生、Remote Configの照会、またはAndroid・iOS広告リクエスト時に、第1項の情報が暗号化通信によりGoogle LLC（米国およびその他の処理拠点）へ移転されます。目的と保存期間は第1項のとおりです。Googleへのプライバシー問い合わせ：https://support.google.com/policies/troubleshooter/7575787 。紹介ウェブサイトの訪問時には、第1項のVercel Web Analyticsの情報が暗号化通信によりVercel Inc.へ移転されます。Vercelへのプライバシー問い合わせ：privacy@vercel.com
 
 利用者は国外移転の停止または削除を依頼できます。その場合、分析・診断が停止し、広告が制限または提供されないことがありますが、端末内の目標管理は引き続き利用できます。
 
@@ -300,3 +307,4 @@ iOS版は起動時にAppleのApp Tracking Transparency（ATT）の許可を求�
 - 初回施行：2024年11月22日
 - 全面改定：2026年8月10日
 - 改定施行：2026年11月19日（同意に基づくパーソナライズ広告）
+- 改定施行：2026年12月30日（紹介ウェブサイトの訪問集計）
